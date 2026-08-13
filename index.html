@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>КУРС — проложи свой маршрут</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14213D;
+    --ink-soft:#233256;
+    --paper:#F7F2E7;
+    --paper-dim:#EEE7D6;
+    --stamp:#C1443C;
+    --teal:#3E7C8C;
+    --gold:#C99A3E;
+    --line: rgba(20,33,61,0.14);
+    --radius: 4px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    margin:0;
+  }
+  .mono{font-family:'JetBrains Mono',monospace;}
+  a{color:inherit;}
+  button{font-family:'Inter',sans-serif;cursor:pointer;}
+
+  /* ---------- header ---------- */
+  header{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:22px 5vw;
+    border-bottom:1px solid var(--line);
+    position:sticky;top:0;background:var(--paper);z-index:50;
+  }
+  .logo{display:flex;align-items:baseline;gap:8px;}
+  .logo .mark{font-family:'Fraunces',serif;font-weight:600;font-size:1.5rem;letter-spacing:0.02em;}
+  .logo .mark span{color:var(--stamp);}
+  .logo .sub{font-size:0.68rem;color:var(--ink-soft);text-transform:uppercase;letter-spacing:0.12em;}
+  nav{display:flex;gap:28px;font-size:0.88rem;}
+  nav a{text-decoration:none;color:var(--ink-soft);border-bottom:1px solid transparent;padding-bottom:2px;transition:border-color .2s;}
+  nav a:hover{border-color:var(--stamp);}
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding:64px 5vw 0;
+    display:grid;grid-template-columns:1.1fr 0.9fr;gap:48px;align-items:start;
+  }
+  .hero h1{font-size:clamp(2.1rem,4.2vw,3.4rem);line-height:1.08;max-width:15ch;}
+  .hero h1 em{font-style:italic;color:var(--stamp);}
+  .hero p.lead{margin-top:18px;color:var(--ink-soft);font-size:1.05rem;max-width:44ch;line-height:1.5;}
+
+  .stamp-badge{
+    position:absolute;top:52px;right:6vw;
+    width:96px;height:96px;border:2px solid var(--stamp);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    color:var(--stamp);font-family:'JetBrains Mono',monospace;font-size:0.62rem;
+    transform:rotate(9deg);letter-spacing:0.04em;line-height:1.3;
+    opacity:0.85;
+  }
+
+  /* ---------- search card ---------- */
+  .search-card{
+    background:var(--ink);color:var(--paper);
+    border-radius:6px;padding:28px;
+    box-shadow:0 18px 40px -14px rgba(20,33,61,0.45);
+  }
+  .search-card .kicker{font-size:0.7rem;text-transform:uppercase;letter-spacing:0.14em;color:var(--gold);margin-bottom:14px;}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
+  .field{display:flex;flex-direction:column;gap:6px;}
+  .field label{font-size:0.72rem;color:rgba(247,242,231,0.6);text-transform:uppercase;letter-spacing:0.08em;}
+  .field select, .field input{
+    background:rgba(247,242,231,0.08);
+    border:1px solid rgba(247,242,231,0.22);
+    color:var(--paper);
+    padding:10px 12px;border-radius:3px;font-size:0.92rem;font-family:'Inter',sans-serif;
+  }
+  .field select:focus, .field input:focus{outline:2px solid var(--gold);outline-offset:1px;}
+  .go-btn{
+    width:100%;margin-top:8px;padding:13px;border:none;border-radius:3px;
+    background:var(--stamp);color:var(--paper);font-weight:600;font-size:0.95rem;
+    letter-spacing:0.02em;transition:background .2s,transform .15s;
+  }
+  .go-btn:hover{background:#a83a33;transform:translateY(-1px);}
+
+  /* ---------- perforated divider ---------- */
+  .perf{
+    margin:56px 0 0;height:28px;position:relative;
+    background-image:radial-gradient(circle at 14px 14px, var(--ink) 0, var(--ink) 0);
+    background-color:transparent;
+  }
+  .perf-line{
+    height:0;border-top:2px dashed var(--line);position:relative;top:14px;
+  }
+
+  section{padding:56px 5vw;}
+  .eyebrow{font-size:0.72rem;text-transform:uppercase;letter-spacing:0.14em;color:var(--stamp);margin-bottom:8px;}
+  .section-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:28px;flex-wrap:wrap;gap:12px;}
+  .section-head h2{font-size:1.7rem;}
+
+  /* ---------- tabs ---------- */
+  .tabs{display:flex;gap:6px;background:var(--paper-dim);padding:4px;border-radius:5px;width:fit-content;}
+  .tab{padding:8px 16px;border:none;background:transparent;border-radius:3px;font-size:0.85rem;color:var(--ink-soft);font-weight:500;}
+  .tab.active{background:var(--ink);color:var(--paper);}
+
+  /* ---------- route ticket cards ---------- */
+  .route-card{
+    background:#fff;border:1px solid var(--line);border-radius:5px;
+    padding:22px 24px;margin-bottom:16px;position:relative;
+    display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;
+  }
+  .route-card::before, .route-card::after{
+    content:"";position:absolute;top:50%;transform:translateY(-50%);
+    width:20px;height:20px;background:var(--paper);border-radius:50%;
+  }
+  .route-card::before{left:-10px;}
+  .route-card::after{right:-10px;}
+  .route-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;}
+  .route-tag{font-size:0.68rem;text-transform:uppercase;letter-spacing:0.08em;padding:3px 8px;border-radius:2px;background:var(--paper-dim);color:var(--ink-soft);}
+  .route-tag.best{background:var(--stamp);color:#fff;}
+  .segments{display:flex;align-items:center;gap:0;}
+  .seg{display:flex;flex-direction:column;align-items:center;min-width:64px;position:relative;}
+  .seg .icon{font-size:1.3rem;}
+  .seg .city{font-size:0.72rem;color:var(--ink-soft);margin-top:4px;}
+  .seg .time{font-size:0.68rem;color:var(--ink-soft);opacity:0.7;font-family:'JetBrains Mono',monospace;}
+  .seg-link{flex:1;height:0;border-top:2px dashed var(--line);position:relative;min-width:36px;margin:0 2px 18px;}
+  .seg-link.transfer::after{
+    content:"пересадка";position:absolute;top:-18px;left:50%;transform:translateX(-50%);
+    font-size:0.6rem;color:var(--gold);white-space:nowrap;font-family:'JetBrains Mono',monospace;
+  }
+  .route-meta{text-align:right;}
+  .route-price{font-family:'JetBrains Mono',monospace;font-size:1.4rem;font-weight:700;color:var(--ink);}
+  .route-duration{font-size:0.78rem;color:var(--ink-soft);margin-top:2px;}
+  .route-transfers{font-size:0.72rem;color:var(--ink-soft);opacity:0.75;}
+
+  /* ---------- visa section ---------- */
+  .visa-banner{
+    display:flex;align-items:center;gap:16px;background:var(--ink);color:var(--paper);
+    padding:18px 22px;border-radius:5px;margin-bottom:24px;
+  }
+  .visa-banner .status-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0;}
+  .visa-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;}
+  .visa-card{
+    border:1px solid var(--line);border-radius:5px;padding:16px 18px;background:#fff;
+  }
+  .visa-card .vc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+  .visa-card h4{font-family:'Fraunces',serif;font-weight:600;font-size:1.05rem;}
+  .status-pill{font-size:0.65rem;text-transform:uppercase;letter-spacing:0.06em;padding:3px 9px;border-radius:20px;font-weight:600;}
+  .status-free{background:#E4F0E1;color:#3E7C4A;}
+  .status-arrival{background:#FBEFD8;color:#A67722;}
+  .status-required{background:#F6DEDC;color:var(--stamp);}
+  .visa-detail{font-size:0.78rem;color:var(--ink-soft);display:flex;justify-content:space-between;margin-top:4px;}
+
+  /* ---------- hotels ---------- */
+  .hotel-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;}
+  .hotel-card{border:1px solid var(--line);border-radius:5px;overflow:hidden;background:#fff;}
+  .hotel-art{height:120px;position:relative;display:flex;align-items:flex-end;padding:12px;}
+  .hotel-body{padding:14px 16px;}
+  .hotel-body h4{font-family:'Fraunces',serif;font-size:1rem;font-weight:600;}
+  .stars{color:var(--gold);font-size:0.8rem;margin:4px 0;}
+  .hotel-price{font-family:'JetBrains Mono',monospace;font-weight:700;margin-top:8px;}
+  .hotel-desc{font-size:0.8rem;color:var(--ink-soft);margin-top:4px;line-height:1.4;}
+
+  /* ---------- attractions ---------- */
+  .attr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;}
+  .attr-card{border-radius:5px;overflow:hidden;border:1px solid var(--line);background:#fff;}
+  .attr-art{height:140px;display:flex;align-items:center;justify-content:center;font-size:2.4rem;position:relative;}
+  .attr-art .ring{position:absolute;inset:14px;border:1px solid rgba(255,255,255,0.35);border-radius:3px;}
+  .attr-body{padding:14px 16px;}
+  .attr-body h4{font-family:'Fraunces',serif;font-size:0.98rem;font-weight:600;}
+  .attr-body p{font-size:0.8rem;color:var(--ink-soft);margin:6px 0 0;line-height:1.4;}
+
+  footer{padding:32px 5vw;border-top:1px solid var(--line);font-size:0.78rem;color:var(--ink-soft);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+
+  .disclaimer{
+    background:var(--paper-dim);border-left:3px solid var(--gold);padding:10px 16px;
+    font-size:0.78rem;color:var(--ink-soft);border-radius:0 4px 4px 0;margin-bottom:24px;
+  }
+
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr;}
+    .stamp-badge{display:none;}
+    .field-row{grid-template-columns:1fr;}
+    .route-card{grid-template-columns:1fr;}
+    .route-meta{text-align:left;}
+    .segments{flex-wrap:wrap;}
+  }
+  :focus-visible{outline:2px solid var(--stamp);outline-offset:2px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <span class="mark">КУРС<span>.</span></span>
+    <span class="sub">route planner</span>
+  </div>
+  <nav>
+    <a href="#search">Поиск</a>
+    <a href="#routes">Маршруты</a>
+    <a href="#visa">Визы</a>
+    <a href="#hotels">Отели</a>
+    <a href="#attractions">Что посмотреть</a>
+  </nav>
+</header>
+
+<div class="hero" id="search">
+  <div style="position:relative;">
+    <div class="stamp-badge">ENTRY<br>STAMP<br>DEMO</div>
+    <h1>Проложи <em>свой курс</em> — от билета до визы</h1>
+    <p class="lead">Один поиск — маршрут с пересадками любым транспортом, отели, что посмотреть в городе и нужна ли виза именно вам.</p>
+  </div>
+
+  <div class="search-card">
+    <div class="kicker">Построить маршрут</div>
+    <div class="field-row">
+      <div class="field">
+        <label for="from">Откуда</label>
+        <select id="from">
+          <option>Москва</option>
+          <option>Санкт-Петербург</option>
+          <option>Екатеринбург</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="to">Куда</label>
+        <select id="to">
+          <option value="istanbul">Стамбул, Турция</option>
+          <option value="bangkok">Бангкок, Таиланд</option>
+          <option value="dubai">Дубай, ОАЭ</option>
+          <option value="tbilisi">Тбилиси, Грузия</option>
+          <option value="beijing">Пекин, Китай</option>
+        </select>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="dateOut">Дата туда</label>
+        <input type="date" id="dateOut" value="2026-09-14">
+      </div>
+      <div class="field">
+        <label for="dateBack">Дата обратно</label>
+        <input type="date" id="dateBack" value="2026-09-24">
+      </div>
+    </div>
+    <div class="field">
+      <label for="citizenship">Гражданство</label>
+      <select id="citizenship">
+        <option value="ru">Россия</option>
+        <option value="kz">Казахстан</option>
+        <option value="by">Беларусь</option>
+        <option value="us">США</option>
+      </select>
+    </div>
+    <button class="go-btn" onclick="runSearch()">Найти маршрут →</button>
+  </div>
+</div>
+
+<div class="perf"><div class="perf-line"></div></div>
+
+<section id="routes">
+  <div class="disclaimer">Демо-прототип: маршруты, цены и сроки — примерные данные для демонстрации интерфейса, не реальное расписание.</div>
+  <div class="section-head">
+    <div>
+      <div class="eyebrow" id="routeCityLabel">Стамбул, Турция</div>
+      <h2>Варианты маршрута</h2>
+    </div>
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-sort="value">Выгодно</button>
+      <button class="tab" data-sort="fast">Быстро</button>
+      <button class="tab" data-sort="transfers">Мало пересадок</button>
+    </div>
+  </div>
+  <div id="routeList"></div>
+</section>
+
+<section id="visa">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">По вашему гражданству</div>
+      <h2>Визовый гид</h2>
+    </div>
+  </div>
+  <div class="visa-banner" id="visaBanner"></div>
+  <div class="visa-grid" id="visaGrid"></div>
+</section>
+
+<section id="hotels">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow" id="hotelCityLabel">Стамбул</div>
+      <h2>Где остановиться</h2>
+    </div>
+  </div>
+  <div class="hotel-grid" id="hotelGrid"></div>
+</section>
+
+<section id="attractions">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow" id="attrCityLabel">Стамбул</div>
+      <h2>Что посмотреть</h2>
+    </div>
+  </div>
+  <div class="attr-grid" id="attrGrid"></div>
+</section>
+
+<footer>
+  <span>КУРС — прототип интерфейса, демо-данные</span>
+  <span>Реальные маршруты потребуют подключения API авиакомпаний, Rome2Rio, Booking и визовых сервисов</span>
+</footer>
+
+<script>
+const MODE_ICON = { flight:'✈️', train:'🚆', bus:'🚌', car:'🚗', ship:'🚢' };
+
+const DESTINATIONS = {
+  istanbul: {
+    name:'Стамбул', country:'Турция',
+    routes:[
+      { tag:'best', price:18400, duration:'4ч 10м', segs:[
+        {mode:'flight', from:'MOW', to:'IST', time:'4ч 10м'}
+      ]},
+      { tag:'', price:11200, duration:'19ч 40м', segs:[
+        {mode:'train', from:'MOW', to:'Сочи', time:'26ч'},
+        {mode:'ship', from:'Сочи', to:'Трабзон', time:'14ч', transfer:true},
+        {mode:'bus', from:'Трабзон', to:'IST', time:'18ч'}
+      ]},
+      { tag:'', price:15900, duration:'7ч 05м', segs:[
+        {mode:'flight', from:'MOW', to:'Тбилиси', time:'2ч 40м'},
+        {mode:'flight', from:'Тбилиси', to:'IST', time:'1ч 45м', transfer:true}
+      ]}
+    ],
+    hotels:[
+      {name:'Ada Palas Sultanahmet', stars:4, price:6200, desc:'В двух шагах от Голубой мечети, вид на Босфор с террасы'},
+      {name:'Karakoy Rooms', stars:3, price:3400, desc:'Лофт в портовом квартале, рядом паромы на азиатский берег'},
+      {name:'Bosphorus Grand', stars:5, price:14800, desc:'Панорамный спа-отель прямо у пролива'}
+    ],
+    attractions:[
+      {icon:'🕌', name:'Айя-София', desc:'Символ города — от собора до мечети и музея'},
+      {icon:'🛶', name:'Пролив Босфор', desc:'Прогулка на пароме между Европой и Азией'},
+      {icon:'🧺', name:'Гранд-базар', desc:'4000 лавок под сводами XV века'},
+      {icon:'🏯', name:'Дворец Топкапы', desc:'Резиденция османских султанов'}
+    ]
+  },
+  bangkok: {
+    name:'Бангкок', country:'Таиланд',
+    routes:[
+      { tag:'best', price:34900, duration:'9ч 30м', segs:[
+        {mode:'flight', from:'MOW', to:'BKK', time:'9ч 30м'}
+      ]},
+      { tag:'', price:29800, duration:'13ч 15м', segs:[
+        {mode:'flight', from:'MOW', to:'Дели', time:'6ч 05м'},
+        {mode:'flight', from:'Дели', to:'BKK', time:'4ч 10м', transfer:true}
+      ]}
+    ],
+    hotels:[
+      {name:'Chao Phraya Riverview', stars:4, price:4900, desc:'Номера с видом на реку, рядом причал лодок-такси'},
+      {name:'Sukhumvit Suites', stars:3, price:2600, desc:'В центре ночной жизни и уличной еды'},
+      {name:'Siam Palace Spa', stars:5, price:11200, desc:'Тайский спа и крыша с бассейном'}
+    ],
+    attractions:[
+      {icon:'🛕', name:'Ват Пхра Кео', desc:'Храм Изумрудного Будды при Королевском дворце'},
+      {icon:'🚤', name:'Каналы Тонбури', desc:'Лодочная экскурсия по плавучим рынкам'},
+      {icon:'🍜', name:'Чайнатаун Яоварат', desc:'Уличная еда до рассвета'},
+      {icon:'🌇', name:'Смотровая Mahanakhon', desc:'Стеклянный пол на 78 этаже'}
+    ]
+  },
+  dubai: {
+    name:'Дубай', country:'ОАЭ',
+    routes:[
+      { tag:'best', price:27300, duration:'5ч 15м', segs:[
+        {mode:'flight', from:'MOW', to:'DXB', time:'5ч 15м'}
+      ]},
+      { tag:'', price:19900, duration:'11ч 40м', segs:[
+        {mode:'flight', from:'MOW', to:'Баку', time:'2ч 50м'},
+        {mode:'flight', from:'Баку', to:'DXB', time:'2ч 45м', transfer:true}
+      ]}
+    ],
+    hotels:[
+      {name:'Marina Heights', stars:4, price:8100, desc:'В квартале Марина, рядом трамвай и пляж'},
+      {name:'Deira Old Souk Inn', stars:3, price:3900, desc:'Исторический квартал, рядом со Спайс-суком'},
+      {name:'Burj Vista Resort', stars:5, price:22500, desc:'Вид на Бурдж-Халифа и фонтаны'}
+    ],
+    attractions:[
+      {icon:'🏙️', name:'Бурдж-Халифа', desc:'Смотровая площадка самого высокого здания мира'},
+      {icon:'🏜️', name:'Сафари в пустыне', desc:'Дюны, верблюды и бедуинский лагерь'},
+      {icon:'🛍️', name:'Дубай Молл', desc:'Аквариум и крупнейший фонтан-шоу'},
+      {icon:'⛵', name:'Дау-круиз по бухте', desc:'Ужин на традиционном судне'}
+    ]
+  },
+  tbilisi: {
+    name:'Тбилиси', country:'Грузия',
+    routes:[
+      { tag:'best', price:9800, duration:'2ч 40м', segs:[
+        {mode:'flight', from:'MOW', to:'TBS', time:'2ч 40м'}
+      ]},
+      { tag:'', price:6200, duration:'32ч', segs:[
+        {mode:'car', from:'MOW', to:'Владикавказ', time:'22ч'},
+        {mode:'bus', from:'Владикавказ', to:'TBS', time:'10ч', transfer:true}
+      ]}
+    ],
+    hotels:[
+      {name:'Old Town Boutique', stars:4, price:3100, desc:'Балкон с видом на крепость Нарикала'},
+      {name:'Vera District Loft', stars:3, price:1700, desc:'Рядом с парком Ваке и кофейнями'},
+      {name:'Rustaveli Grand', stars:5, price:7400, desc:'На главном проспекте, спа с серными водами'}
+    ],
+    attractions:[
+      {icon:'🏰', name:'Крепость Нарикала', desc:'Панорама старого города и канатная дорога'},
+      {icon:'♨️', name:'Серные бани Абанотубани', desc:'Исторический банный квартал'},
+      {icon:'🍷', name:'Винный квартал Кахетия', desc:'Дегустация в квеври недалеко от города'},
+      {icon:'🌉', name:'Мост Мира', desc:'Стеклянная арка через реку Куру'}
+    ]
+  },
+  beijing: {
+    name:'Пекин', country:'Китай',
+    routes:[
+      { tag:'best', price:41200, duration:'8ч 20м', segs:[
+        {mode:'flight', from:'MOW', to:'PEK', time:'8ч 20м'}
+      ]},
+      { tag:'', price:22600, duration:'5 дней', segs:[
+        {mode:'train', from:'MOW', to:'Иркутск', time:'3 дня'},
+        {mode:'train', from:'Иркутск', to:'PEK', time:'2 дня', transfer:true}
+      ]}
+    ],
+    hotels:[
+      {name:'Hutong Courtyard', stars:4, price:5300, desc:'Традиционный дворик рядом с Барабанной башней'},
+      {name:'CBD Business Tower', stars:4, price:6100, desc:'Деловой район, рядом метро до всех музеев'},
+      {name:'Forbidden View Palace', stars:5, price:15800, desc:'Вид на Запретный город с крыши'}
+    ],
+    attractions:[
+      {icon:'🏯', name:'Запретный город', desc:'Императорский дворцовый комплекс'},
+      {icon:'🧱', name:'Великая Китайская стена', desc:'Участок Мутяньюй, канатная дорога наверх'},
+      {icon:'🏮', name:'Хутуны Наньлогусян', desc:'Старые переулки, чайные и мастерские'},
+      {icon:'⛩️', name:'Храм Неба', desc:'Место императорских молебнов об урожае'}
+    ]
+  }
+};
+
+// visaMatrix[citizenship][destinationId] = {status, days, chance}
+const VISA = {
+  ru: {
+    istanbul:{status:'free', days:0, chance:100, note:'До 60 дней без визы'},
+    bangkok:{status:'free', days:0, chance:100, note:'До 60 дней без визы'},
+    dubai:{status:'free', days:0, chance:100, note:'До 90 дней без визы'},
+    tbilisi:{status:'free', days:0, chance:100, note:'До 1 года без визы'},
+    beijing:{status:'required', days:7, chance:85, note:'Обычная туристическая виза'}
+  },
+  kz: {
+    istanbul:{status:'free', days:0, chance:100, note:'До 30 дней без визы'},
+    bangkok:{status:'arrival', days:0, chance:95, note:'Виза по прибытии, 15 дней'},
+    dubai:{status:'free', days:0, chance:100, note:'До 30 дней без визы'},
+    tbilisi:{status:'free', days:0, chance:100, note:'До 1 года без визы'},
+    beijing:{status:'required', days:10, chance:80, note:'Требуется приглашение'}
+  },
+  by: {
+    istanbul:{status:'free', days:0, chance:100, note:'До 30 дней без визы'},
+    bangkok:{status:'free', days:0, chance:100, note:'До 30 дней без визы'},
+    dubai:{status:'free', days:0, chance:100, note:'До 90 дней без визы'},
+    tbilisi:{status:'free', days:0, chance:100, note:'До 1 года без визы'},
+    beijing:{status:'required', days:7, chance:85, note:'Обычная туристическая виза'}
+  },
+  us: {
+    istanbul:{status:'arrival', days:0, chance:98, note:'E-Visa онлайн, ~20 минут'},
+    bangkok:{status:'arrival', days:0, chance:95, note:'Виза по прибытии, 30 дней'},
+    dubai:{status:'free', days:0, chance:100, note:'До 90 дней без визы'},
+    tbilisi:{status:'free', days:0, chance:100, note:'До 1 года без визы'},
+    beijing:{status:'required', days:12, chance:75, note:'Собеседование в посольстве'}
+  }
+};
+
+const STATUS_LABEL = { free:'Без визы', arrival:'Виза по прибытии', required:'Нужна виза заранее' };
+const STATUS_CLASS = { free:'status-free', arrival:'status-arrival', required:'status-required' };
+const STATUS_DOT = { free:'#3E7C4A', arrival:'#A67722', required:'#C1443C' };
+
+let currentSort = 'value';
+
+function renderRoutes(destId){
+  const dest = DESTINATIONS[destId];
+  document.getElementById('routeCityLabel').textContent = dest.name + ', ' + dest.country;
+  document.getElementById('hotelCityLabel').textContent = dest.name;
+  document.getElementById('attrCityLabel').textContent = dest.name;
+
+  let routes = [...dest.routes];
+  if(currentSort==='value') routes.sort((a,b)=>a.price-b.price);
+  if(currentSort==='fast') routes.sort((a,b)=>parseDuration(a.duration)-parseDuration(b.duration));
+  if(currentSort==='transfers') routes.sort((a,b)=>a.segs.length-b.segs.length);
+
+  const list = document.getElementById('routeList');
+  list.innerHTML = routes.map((r,i)=>{
+    const segHtml = r.segs.map((s,idx)=>{
+      let html = '';
+      if(idx>0){
+        html += `<div class="seg-link ${s.transfer?'transfer':''}"></div>`;
+      }
+      html += `<div class="seg">
+        <div class="icon">${MODE_ICON[s.mode]}</div>
+        <div class="city">${s.from} → ${s.to}</div>
+        <div class="time">${s.time}</div>
+      </div>`;
+      return html;
+    }).join('');
+    const transfersCount = r.segs.length-1;
+    return `<div class="route-card">
+      <div>
+        <div class="route-top">
+          <span class="route-tag ${r.tag==='best'?'best':''}">${r.tag==='best' ? 'Самый выгодный' : (transfersCount===0?'Прямой рейс':'Комбинированный')}</span>
+        </div>
+        <div class="segments">${segHtml}</div>
+      </div>
+      <div class="route-meta">
+        <div class="route-price mono">${r.price.toLocaleString('ru-RU')} ₽</div>
+        <div class="route-duration">${r.duration} в пути</div>
+        <div class="route-transfers">${transfersCount===0?'без пересадок':transfersCount+' пересадка(и)'}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function parseDuration(str){
+  // rough parse: extracts leading number as hours, else days*24
+  if(str.includes('дн')){ return parseInt(str)*24*60; }
+  const h = /(\d+)ч/.exec(str);
+  const m = /(\d+)м/.exec(str);
+  return (h?parseInt(h[1]):0)*60 + (m?parseInt(m[1]):0);
+}
+
+function renderVisa(destId, citizenship){
+  const info = VISA[citizenship][destId];
+  const dest = DESTINATIONS[destId];
+  const banner = document.getElementById('visaBanner');
+  banner.innerHTML = `
+    <div class="status-dot" style="background:${STATUS_DOT[info.status]}"></div>
+    <div>
+      <strong>${dest.name}, ${dest.country}</strong> — ${STATUS_LABEL[info.status]}.
+      ${info.status!=='free' ? `Оформление: ~${info.days} дн., вероятность одобрения ~${info.chance}%.` : info.note}
+    </div>
+  `;
+
+  const grid = document.getElementById('visaGrid');
+  grid.innerHTML = Object.keys(DESTINATIONS).map(id=>{
+    const d = DESTINATIONS[id];
+    const v = VISA[citizenship][id];
+    return `<div class="visa-card">
+      <div class="vc-top">
+        <h4>${d.name}</h4>
+        <span class="status-pill ${STATUS_CLASS[v.status]}">${STATUS_LABEL[v.status]}</span>
+      </div>
+      <div style="font-size:0.8rem;color:var(--ink-soft);">${v.note}</div>
+      ${v.status!=='free' ? `<div class="visa-detail"><span>Срок оформления</span><span class="mono">${v.days} дн.</span></div>
+      <div class="visa-detail"><span>Шанс одобрения</span><span class="mono">${v.chance}%</span></div>` : ''}
+    </div>`;
+  }).join('');
+}
+
+function hotelGradient(i){
+  const palettes = ['#3E7C8C,#14213D','#C99A3E,#8a5a1e','#C1443C,#5c1912','#233256,#0b1226'];
+  return palettes[i % palettes.length];
+}
+
+function renderHotels(destId){
+  const dest = DESTINATIONS[destId];
+  document.getElementById('hotelGrid').innerHTML = dest.hotels.map((h,i)=>`
+    <div class="hotel-card">
+      <div class="hotel-art" style="background:linear-gradient(135deg, ${hotelGradient(i).split(',')[0]}, ${hotelGradient(i).split(',')[1]})">
+        <span style="color:#fff;font-family:'JetBrains Mono',monospace;font-size:0.7rem;letter-spacing:0.06em;">${dest.name.toUpperCase()}</span>
+      </div>
+      <div class="hotel-body">
+        <h4>${h.name}</h4>
+        <div class="stars">${'★'.repeat(h.stars)}${'☆'.repeat(5-h.stars)}</div>
+        <div class="hotel-desc">${h.desc}</div>
+        <div class="hotel-price mono">от ${h.price.toLocaleString('ru-RU')} ₽/ночь</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderAttractions(destId){
+  const dest = DESTINATIONS[destId];
+  const palettes = ['#3E7C8C,#14213D','#C99A3E,#8a5a1e','#C1443C,#5c1912','#233256,#0b1226'];
+  document.getElementById('attrGrid').innerHTML = dest.attractions.map((a,i)=>{
+    const [c1,c2] = palettes[i % palettes.length].split(',');
+    return `<div class="attr-card">
+      <div class="attr-art" style="background:linear-gradient(160deg, ${c1}, ${c2})">
+        <div class="ring"></div>
+        <span>${a.icon}</span>
+      </div>
+      <div class="attr-body">
+        <h4>${a.name}</h4>
+        <p>${a.desc}</p>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function runSearch(){
+  const destId = document.getElementById('to').value;
+  const citizenship = document.getElementById('citizenship').value;
+  renderRoutes(destId);
+  renderVisa(destId, citizenship);
+  renderHotels(destId);
+  renderAttractions(destId);
+  document.getElementById('routes').scrollIntoView({behavior:'smooth'});
+}
+
+document.getElementById('tabs').addEventListener('click', (e)=>{
+  if(e.target.classList.contains('tab')){
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    e.target.classList.add('active');
+    currentSort = e.target.dataset.sort;
+    renderRoutes(document.getElementById('to').value);
+  }
+});
+
+document.getElementById('citizenship').addEventListener('change', ()=>{
+  renderVisa(document.getElementById('to').value, document.getElementById('citizenship').value);
+});
+
+document.getElementById('to').addEventListener('change', ()=>{
+  runSearch();
+});
+
+// initial render
+runSearch();
+</script>
+</body>
+</html>
